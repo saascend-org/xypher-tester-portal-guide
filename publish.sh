@@ -5,6 +5,9 @@ set -euo pipefail
 cd "$(dirname "$0")"
 read -rsp "Guide password: " PW; echo
 [ -n "$PW" ] || { echo "No password entered - nothing published."; exit 1; }
+read -rsp "Same password again: " PW2; echo
+[ "$PW" = "$PW2" ] || { unset PW PW2; echo "The two passwords did not match - nothing published."; exit 1; }
+unset PW2
 python3 build/build_plain.py
 printf %s "$PW" | node build/encrypt.js -
 unset PW
